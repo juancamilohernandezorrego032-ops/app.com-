@@ -1,0 +1,149 @@
+/* Professional, vibrant, modern stylesheet
+   - Variables for color palette and spacing
+   - Responsive layout, typography, hero, navbar, cards, forms, buttons
+   - Subtle animations and optional light/dark modes via body classes
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+:root{
+  --bg: #071427; /* deep navy */
+  --surface: #0b1a2a;
+  --muted: #9aa6bb;
+  --glass: rgba(255,255,255,0.04);
+
+  --accent-1: #ff6b6b; /* coral */
+  --accent-2: #f9c74f; /* amber */
+  --accent-3: #6bffb3; /* mint */
+  --accent-4: #7b61ff; /* violet */
+
+  --text: #e6eef8;
+  --radius: 12px;
+  --gap: 1.25rem;
+}
+
+body.light{
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --muted: #6b7280;
+  --glass: rgba(2,6,23,0.03);
+  --text: #071427;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,Helvetica;
+  background: linear-gradient(180deg,var(--bg), #031022 60%);
+  color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.45;padding:2rem;
+}
+
+.container{max-width:1100px;margin:0 auto;padding:0 1rem}
+
+/* Header / Navbar */
+.site-header{margin-bottom:1rem}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem;border-radius:calc(var(--radius) + 4px);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(2,6,23,0.55)}
+.brand-logo{display:flex;align-items:center;gap:.75rem}
+.logo-img{width:44px;height:44px;border-radius:10px;object-fit:cover;box-shadow:0 8px 22px rgba(124,80,255,0.18)}
+.brand{font-weight:800;margin:0}
+.brand .muted{color:var(--muted);font-weight:600}
+.nav{display:flex;align-items:center;gap:.6rem}
+.nav a{color:var(--text);text-decoration:none;padding:.45rem .6rem;border-radius:8px;font-weight:600;opacity:.95}
+.nav a.btn-ghost{border:1px solid rgba(255,255,255,0.06);padding:.45rem .75rem}
+.nav a.btn-whatsapp{background:linear-gradient(90deg,var(--accent-3),var(--accent-2));color:#061025}
+
+/* Hero */
+.hero{padding:2rem 0}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;align-items:center}
+.hero-title{font-size:2.1rem;margin:0 0 .6rem}
+.hero-sub{color:var(--muted);margin:0 0 1rem}
+.hero-ctas{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(90deg,var(--accent-4),var(--accent-1));color:#061025;padding:.75rem 1rem;border-radius:12px;font-weight:800;display:inline-flex;align-items:center;gap:.6rem;border:0}
+.btn-secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text);padding:.6rem .9rem;border-radius:10px}
+.hero-features{display:flex;gap:1rem;padding:0;margin:.75rem 0 0;list-style:none}
+.hero-features li{background:rgba(255,255,255,0.02);padding:.4rem .7rem;border-radius:999px;color:var(--muted);font-weight:700}
+.mockup-img{max-width:100%;border-radius:12px;box-shadow:0 20px 50px rgba(2,6,23,0.6)}
+
+/* Split sections */
+.section{padding:2rem 0}
+.section-alt{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border-radius:14px;padding:1.5rem}
+.split{display:grid;grid-template-columns:1fr;gap:1rem}
+.split-left h3,.split-right h3{margin-top:0}
+.problems{color:var(--muted)}
+.solution{color:var(--muted);font-weight:600}
+
+/* Services grid */
+.services-grid,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.service-card{padding:1rem;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03);box-shadow:0 8px 30px rgba(2,6,23,0.45);transition:transform .25s}
+.service-card:hover{transform:translateY(-8px)}
+.service-card .icon{font-size:1.6rem}
+
+/* Pilar grid */
+.pilares-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.pilar{background:var(--surface);padding:1rem;border-radius:12px}
+
+/* Trust / testimonials */
+.testimonials .testimonial{background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);padding:1rem;border-radius:12px;margin-bottom:.75rem}
+.client-logos{display:flex;gap:1rem;align-items:center}
+.logo{background:rgba(255,255,255,0.02);padding:.6rem .9rem;border-radius:8px}
+
+/* Portfolio */
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.portfolio-card{background:var(--surface);border-radius:12px;overflow:hidden}
+.portfolio-card img{width:100%;height:160px;object-fit:cover;display:block}
+.portfolio-card figcaption{padding:.8rem}
+
+/* Contact form */
+.contact-wrap{display:grid;grid-template-columns:1fr 320px;gap:1rem}
+.contact-form{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:1rem;border-radius:12px}
+.contact-info{background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);padding:1rem;border-radius:12px}
+label{font-weight:700}
+input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:.7rem;border-radius:10px;color:var(--text)}
+.form-actions{display:flex;gap:.6rem;margin-top:.6rem}
+
+/* Footer */
+.site-footer{margin-top:2.25rem}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;padding:.8rem;border-radius:10px;background:linear-gradient(180deg,transparent, rgba(2,6,23,0.18))}
+.footer-nav a{color:var(--muted);text-decoration:none;margin-left:.6rem}
+
+/* Floating WhatsApp */
+.whatsapp-fab{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,var(--accent-3),var(--accent-2));padding:.9rem 1.1rem;border-radius:999px;color:#061025;text-decoration:none;box-shadow:0 18px 50px rgba(2,6,23,0.45)}
+
+/* Utilities and microinteractions */
+.muted{color:var(--muted)}
+.center{text-align:center}
+.highlight{background:linear-gradient(90deg,var(--accent-2),var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.card{padding:1rem;border-radius:12px}
+.fade-up{opacity:0;transform:translateY(6px);animation:fadeUp .6s ease forwards}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+/* Responsive tweaks */
+@media (min-width:760px){
+  .hero-grid{grid-template-columns:1fr 420px}
+  .hero-title{font-size:2.6rem}
+}
+@media (max-width:860px){
+  .contact-wrap{grid-template-columns:1fr}
+  .header-inner{flex-direction:column;align-items:stretch}
+}
+
+/* Mobile nav and theme toggle */
+.nav-toggle{display:none;background:transparent;border:0;color:var(--text);font-size:1.25rem;padding:.4rem .6rem;border-radius:8px}
+.theme-toggle{background:transparent;border:0;font-size:1.15rem;padding:.3rem .5rem;border-radius:8px}
+.header-actions{display:flex;align-items:center;gap:.5rem}
+
+@media (max-width:860px){
+  .nav{display:none;position:fixed;right:12px;top:72px;min-width:200px;padding:.75rem;background:linear-gradient(180deg,rgba(2,6,23,0.96),rgba(2,6,23,0.98));border-radius:12px;box-shadow:0 20px 60px rgba(2,6,23,0.6);flex-direction:column;gap:.25rem}
+  .nav.open{display:flex}
+  .nav a{padding:.6rem .9rem}
+  .nav-toggle{display:inline-flex}
+  .header-inner{position:relative}
+}
+
+/* Improve image rendering */
+img{max-width:100%;height:auto;display:block}
+
+/* Small accessibility focus styles */
+a:focus,button:focus,input:focus,textarea:focus{outline:2px solid rgba(123,97,255,0.18);outline-offset:2px}
+
+/* End stylesheet */
